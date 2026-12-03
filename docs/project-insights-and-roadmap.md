@@ -31,9 +31,16 @@ This document summarizes decisions and observations recorded in project conversa
 ### Métricas e qualidade
 
 - As capturas mostram famílias de medidas para volume, CSAT, resolução, TMA/TPR e comparação entre BOT e atendimento humano. Há também medidas com rótulo de teste e itens sem classificação; veja o [catálogo de métricas](metric-catalog.md).
-- Ter várias versões de uma métrica (por exemplo, CSAT por estrelas, texto e satisfação) torna necessária uma definição explícita de população, filtros e denominador antes da comparação.
+- A análise separou CSAT por estrelas, resposta textual e satisfação, além de identificar a população elegível. Elegibilidade, resposta e avaliação positiva são etapas diferentes; a comparação depende de filtros e denominadores explícitos. Nenhuma resposta ou comentário real é reproduzido.
 - A análise da fixture sintética mostrou que a inclusão de registros inválidos pode alterar médias de tempo. A política de validade precisa ser declarada e testada; a demonstração sintética não decide a regra de negócio original.
 - A extração técnica encontrou 202 declarações DAX. A classificação completa entre medidas usadas, auxiliares, testes e rascunhos permanece pendente; a lista visível nas capturas é apenas uma parte do inventário.
+
+### Exploração de eventos e regras de responsabilidade
+
+- A base de eventos foi cruzada com o contexto de chats/threads e dimensões analíticas para investigar diferentes sinais de atribuição, mensagens, transferências e mudanças de responsável. Essa combinação ajudou a analisar também casos de clientes/chats sem interação observável; o portfólio não publica registros nem quantidades de produção.
+- A amostragem de sequências de eventos foi usada para entender situações cuja semântica não era óbvia apenas pelo nome do evento, incluindo eventos de transição entre responsáveis. Foi uma exploração qualitativa para formular interpretações, não uma amostra estatística que estime a frequência dos casos.
+- As regras de responsabilidade precisaram considerar a cronologia e a natureza do evento, não somente o nome exibido ou um único campo do atendimento. A conversa registrou sobreposições associadas a notas internas; esse é um caso de borda que precisa de tratamento explícito para não atribuir ou contar o mesmo intervalo duas vezes.
+- Para cada classe de evento, a regra deve dizer se ela inicia, transfere, encerra ou apenas documenta uma participação. Notas internas precisam ser distinguidas de mensagens ao cliente; sequências ambíguas ou sobrepostas devem ser sinalizadas e revisadas. O pacote descreve o aprendizado sem publicar conteúdo das notas, nomes ou identificadores reais.
 
 ### Simultaneidade
 
@@ -46,18 +53,20 @@ A métrica de simultaneidade **não foi concluída**. O desenvolvimento foi inte
 3. **CSAT e resolução:** respostas elegíveis, respondentes, avaliações positivas e taxas por estrelas/texto/satisfação. Exibir cada variante separadamente até aprovar uma definição comum.
 4. **Tempos de atendimento:** TMA e TPR médios e medianos, em segundos, com formatação legível. Incluir tendência temporal e distribuição para que médias não escondam valores extremos.
 5. **Qualidade e cobertura:** chaves não mapeadas, aliases sem identidade, registros inválidos, campos ausentes e diferenças de contagem entre camadas. A demonstração pública deve usar apenas dados sintéticos.
+6. **Jornada de eventos e responsabilidade:** linha do tempo de atribuições, transições, transferências e mensagens; separar notas internas de mensagens ao cliente; sinalizar intervalos sobrepostos e casos sem interação observável para revisão. Usar dados sintéticos e não apresentar simultaneidade como concluída.
 
 ## Próximos passos
 
 1. Reconciliar os rótulos das capturas com as 202 declarações DAX e com as referências do relatório; classificar cada medida como usada, dependência, teste, rascunho ou não classificada.
 2. Compilar no Power BI Desktop as medidas selecionadas, incluindo as quatro fórmulas segmentadas corrigidas na demonstração, e registrar os resultados por tipo. A documentação atual não afirma que essas quatro fórmulas corrigidas já foram compiladas.
 3. Para cada KPI, registrar objetivo, grão, numerador, denominador, filtros, regras de elegibilidade, tratamento de nulos/inválidos, unidade e formato.
-4. Confirmar os critérios de CSAT, resolução, encerramento e transferência. Se não houver responsável de negócio disponível, marcar as decisões como hipóteses explícitas, não como regras aprovadas.
-5. Completar e registrar o mapa `(casa, chave do operador) → ID global do analista → TL/supervisor`; testar colisões de chaves entre casas, aliases não mapeados, homônimos, mudanças de equipe e chaves órfãs usando dados sintéticos.
-6. Construir os dashboards sugeridos e revisar filtros, títulos, denominadores, acessibilidade e coerência visual com a fixture sintética.
-7. Manter simultaneidade como item não concluído. Uma retomada exigiria nova fonte/escopo, definição de sobreposição temporal, tratamento de transferências e critérios de validação.
-8. Em uma evolução futura, automatizar os contratos e verificações com dbt/Python, testes de qualidade e CI/CD, sem misturar essas propostas com funcionalidades já implementadas.
+4. Confirmar critérios e denominadores de CSAT, resolução, encerramento e transferência. Se não houver responsável de negócio disponível, marcar decisões como hipóteses explícitas, não como regras aprovadas.
+5. Documentar a tabela de decisão de responsabilidade por tipo e sequência de evento, incluindo notas internas, transições, chats sem interação observável, empates e sobreposições. Testar a regra com casos sintéticos e contabilizar ambiguidades sem dupla contagem.
+6. Completar e registrar o mapa `(casa, chave do operador) → ID global do analista → TL/supervisor`; testar colisões de chaves entre casas, aliases não mapeados, homônimos, mudanças de equipe e chaves órfãs usando dados sintéticos.
+7. Construir os dashboards sugeridos e revisar filtros, títulos, denominadores, acessibilidade e coerência visual com a fixture sintética.
+8. Manter simultaneidade como item não concluído. Uma retomada exigiria nova fonte/escopo, definição de sobreposição temporal, tratamento de transferências e critérios de validação.
+9. Em uma evolução futura, automatizar os contratos e verificações com dbt/Python, testes de qualidade e CI/CD, sem misturar essas propostas com funcionalidades já implementadas.
 
 ## English summary
 
-The project demonstrates a non-destructive PostgreSQL-to-Power BI workflow, structural lineage, and a two-level analyst identity design: a house-scoped source key mapped to a stable global analyst ID, then to team-lead/supervisor dimensions. Name normalization handles confirmed aliases; it does not merge people by name alone. The original issue was divergent name variants, not duplicate attendance rows. The original 24 views were executed and validated during the project according to the author; this package does not contain per-view evidence or claim to have rerun them. The screenshot metric names are a partial inventory, not validated KPI definitions. The concurrency metric was left unfinished when the company closed. Use synthetic data for demonstrations and keep all unresolved formulas and business definitions clearly labeled.
+The project demonstrates a non-destructive PostgreSQL-to-Power BI workflow, structural lineage, and a two-level analyst identity design: a house-scoped source key mapped to a stable global analyst ID, then to team-lead/supervisor dimensions. Name normalization handles confirmed aliases; it does not merge people by name alone. The original issue was divergent name variants, not duplicate attendance rows. The analysis also separated CSAT star ratings, text responses, satisfaction, and eligible populations; explored event sequences by sampling to understand transitions and responsibility changes; investigated records with no observable interaction; and documented overlaps associated with internal notes as a responsibility-rule edge case. Sampling was qualitative, not a prevalence estimate. The original 24 views were executed and validated during the project according to the author; this package does not contain per-view evidence or claim to have rerun them. The screenshot metric names are a partial inventory, not validated KPI definitions. The concurrency metric was left unfinished when the company closed. Use synthetic data for demonstrations and keep all unresolved formulas and business definitions clearly labeled.

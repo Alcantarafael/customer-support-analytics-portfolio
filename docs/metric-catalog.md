@@ -48,6 +48,7 @@ This catalog transcribes the readable labels in screenshots supplied by the auth
 - `Coluna 1` aparece nos dois grupos da captura. Seu papel não está claro; não foi classificada como KPI.
 - `Teste CSAT Avaliações` e `Teste CSAT Elegíveis` têm “Teste” no nome. Trate-as como candidatas a medidas de teste até confirmar o uso no modelo e no relatório.
 - Há variantes de CSAT por estrelas, texto e satisfação. A captura não informa se usam a mesma população, filtros ou denominadores.
+- A análise do projeto separou respostas por estrelas, respostas textuais e satisfação, além da população elegível. Elegibilidade, resposta e avaliação positiva são etapas diferentes; seus denominadores não devem ser misturados sem uma regra explícita. Nenhuma resposta ou comentário real é publicado.
 - Para CSAT, resolução, TMA, TPR, encerramentos e transferências, a fórmula e a população elegível precisam ser reconciliadas com o DAX antes de atribuir uma definição.
 - Média e mediana de TMA/TPR aparecem separadamente; preserve a unidade e a conversão de formato ao comparar os resultados.
 - A simultaneidade não aparece como métrica concluída: o trabalho não foi finalizado antes do encerramento da empresa.
@@ -55,3 +56,5 @@ This catalog transcribes the readable labels in screenshots supplied by the auth
 ## English guidance
 
 Keep the original Portuguese labels as model identifiers. The notes above describe only what can be seen in the screenshots. Before presenting a metric as a KPI, reconcile its DAX definition, grain, filters, numerator, denominator, treatment of invalid or missing records, unit, and report usage. Keep test/helper fields out of executive views until classified.
+
+The project analysis separated star ratings, text responses, satisfaction, and the eligible population. Eligibility, response, and positive evaluation are distinct stages; their denominators should not be combined without an explicit rule. No real response text or comment is published.
