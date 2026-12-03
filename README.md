@@ -7,10 +7,12 @@ An analytics engineering project demonstrating the organization of support data 
 ## What this portfolio contains
 
 - A self-contained HTML dashboard with synthetic aggregate values.
-- A conceptual architecture diagram.
+- A conceptual architecture diagram with high-level schema composition.
 - Short documentation on scope, limitations, and security.
 
 [Open the synthetic demo dashboard](powerbi/dashboard-synthetic.html).
+
+See the [detailed architecture](docs/architecture.md) and the [blank data dictionary template](docs/data-dictionary-template.md).
 
 The dashboard is a demonstration, not a faithful copy of the enterprise report or a snapshot of production results. Its displayed rules are illustrative and are not approved business definitions.
 

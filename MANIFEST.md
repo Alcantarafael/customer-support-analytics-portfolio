@@ -6,15 +6,17 @@
 - `MANIFEST.md` — inventory, exclusions, and screening limits.
 - `README.pt-BR.md` — apresentação em português.
 - `README.md` — presentation in English.
+- `docs/architecture.md` — arquitetura conceitual bilíngue com schemas e contagens de objetos.
+- `docs/data-dictionary-template.md` — modelo vazio e bilíngue, sem catálogo de colunas de origem.
 - `docs/technical-status.md` — factual scope and validation limits.
 - `docs/security-and-scope.md` — included and excluded material.
 - `powerbi/dashboard-synthetic.html` — self-contained synthetic dashboard.
 
 ## Fora do pacote / Excluded from the package
 
-Não estão incluídos SQL de origem, dicionário detalhado, medidas DAX, consultas M extraídas, PBIP/PBIX, linhas empresariais ou relatórios internos.
+Não estão incluídos SQL de origem, dicionário detalhado de colunas, medidas DAX, consultas M extraídas, PBIP/PBIX, linhas empresariais ou relatórios internos.
 
-The package excludes source SQL, the detailed data dictionary, DAX measures, extracted M queries, PBIP/PBIX files, enterprise rows, and internal reports.
+The package excludes source SQL, the detailed column dictionary, DAX measures, extracted M queries, PBIP/PBIX files, enterprise rows, and internal reports.
 
 ## Integridade e triagem
 

@@ -4,7 +4,8 @@
 
 ### Incluído neste pacote
 
-- Documentação conceitual, sem nomes de organizações ou pessoas.
+- Documentação conceitual, sem nomes de organizações ou pessoas, incluindo nomes dos dois schemas e contagens gerais de objetos.
+- Modelo vazio de dicionário, sem catálogo de colunas de origem.
 - Painel HTML autocontido com valores agregados sintéticos.
 
 ### Excluído
@@ -20,7 +21,8 @@ Uma busca automática por padrões comuns pode encontrar exposições óbvias, m
 
 ### Included in this package
 
-- Conceptual documentation without organization or person names.
+- Conceptual documentation without organization or person names, including the two schema names and high-level object counts.
+- A blank data dictionary template with no source column catalog.
 - A self-contained HTML dashboard with synthetic aggregate values.
 
 ### Excluded

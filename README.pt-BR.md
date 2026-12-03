@@ -7,10 +7,12 @@ Projeto de engenharia analítica para demonstrar organização de dados de atend
 ## O que este portfólio contém
 
 - Um painel HTML autocontido com dados agregados sintéticos.
-- Um diagrama conceitual da arquitetura.
+- Um diagrama conceitual da arquitetura, com a composição geral dos schemas.
 - Documentação curta sobre escopo, limitações e segurança.
 
 [Abrir o painel demonstrativo sintético](powerbi/dashboard-synthetic.html).
+
+Veja a [arquitetura detalhada](docs/architecture.md) e o [modelo vazio de dicionário de dados](docs/data-dictionary-template.md).
 
 O painel é uma demonstração, não uma reprodução fiel do relatório empresarial nem uma fotografia de resultados de produção. As regras exibidas são ilustrativas e ainda não estão aprovadas como definições de negócio.
 
