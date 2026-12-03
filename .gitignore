@@ -1,0 +1,14 @@
+# Keep source, real exports, report files, credentials, and local artifacts out.
+*.csv
+*.tsv
+*.parquet
+*.sql
+*.sql.gz
+*.pbix
+*.pbit
+*.pbip/
+.env
+.env.*
+*.pem
+*.key
+*.log
