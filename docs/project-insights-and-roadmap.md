@@ -80,6 +80,80 @@ A métrica de simultaneidade **não foi concluída**. O desenvolvimento foi inte
 10. Manter simultaneidade como item não concluído. Uma retomada exigiria nova fonte/escopo, definição de sobreposição temporal, tratamento de transferências e critérios de validação.
 11. Em uma evolução futura, automatizar os contratos e verificações com dbt/Python, testes de qualidade e CI/CD, sem misturar essas propostas com funcionalidades já implementadas.
 
-## English summary
+## English version
 
-The project demonstrates a non-destructive PostgreSQL-to-Power BI workflow, structural lineage, and a two-level analyst identity design: a house-scoped source key mapped to a stable global analyst ID, then to team-lead/supervisor dimensions. The local agent key appears across house-level rows and must be paired with the house key. Name normalization handles confirmed aliases; it does not merge people by name alone. The original issue was divergent name variants, not duplicate attendance rows. Uncertain identities should remain unallocated rather than being forced into a team. The analysis separated CSAT star ratings, text responses, satisfaction, and eligible populations; distinguished chat from thread grain; and identified the need to define attribution when a chat has multiple agents. Event sampling helped interpret transitions and responsibility changes, while event/tag joins can multiply rows if cardinality is ignored. The missed-chat review found candidate false positives where an analyst message preceded closure; the next version was paused for rule revalidation, and no production fix is claimed. The analysis also investigated records with no observable interaction and documented overlaps associated with internal notes as a responsibility-rule edge case. Sampling was qualitative, not a prevalence estimate. The original 24 views were executed and validated during the project according to the author; this package does not contain per-view evidence or claim to have rerun them. The screenshot metric names are a partial inventory, not validated KPI definitions. The concurrency metric was left unfinished when the company closed. Use synthetic data for demonstrations and keep all unresolved formulas and business definitions clearly labeled.
+## Project insights
+
+### Architecture and data preparation
+
+- Preserving the source and working in the analytics layer avoids direct changes to operational tables.
+- `pbi.atendimento` is a **view** in the `pbi` schema, not a schema or an editable table. The reviewed definition uses `livechat.vw_atendimentos_bi_full` as its source, selects fields, and applies aliases. An alias changes the name exposed by the view; by itself, it does not change the value or its source.
+- View metadata marked 80 output columns as nullable. This describes whether the view output can accept `NULL`; it does not report the actual rate of missing values in the records.
+- The conversations also raised column-label corrections. Before renaming a field, confirm what its values mean and make the change in a controlled layer while preserving the source.
+
+### Analyst identity and team hierarchy
+
+- The discussed design identifies each operator at two levels: a source key **scoped to a house** (conceptually, `(house_key, source_operator_key)`) and a stable `global_analyst_id` for recognizing the same person across houses. The conversation confirmed that the local agent ID appeared on multiple rows, one per house; by itself, it does not uniquely identify the account in the dimension. The link to the global ID must come from a curated mapping.
+- The conceptual flow is `house key + operator key → curated map → global analyst ID → team-lead/supervisor relationship`. This lets attendance records point to a stable identity while organizational dimensions hold the leadership hierarchy. No real IDs, house names, or mappings are published.
+- Name normalization is for display and alias resolution, not identity. Differences in capitalization, abbreviations, spacing, or spelling may map to an identity that has already been confirmed; people with the same name must remain separate when their source keys indicate different identities. A normalized name alone must never merge people.
+- The conversation clarified that the observed issue was not duplicate attendance rows: the same analyst appeared under different name variants. The proposed correction is to resolve identity/alias duplicates through a reference map, without deduplicating valid attendance records.
+- The hierarchy reference had 84 rows requiring manual team-lead assignment. Power Query can apply an established match through a merge; it cannot infer the leader. Unmapped or ambiguous cases should be flagged for review rather than assigned automatically by name.
+- When there is no reliable evidence to link accounts or choose a leader, assignment should remain unresolved or in an unallocated operational category. Forcing a team-lead assignment can distort team comparisons. Accounts shared across the operation require the same caution.
+- The agent, team-lead, and supervisor dimensions and the global-identity proposal are described here conceptually. This package does not contain the original mapping, implementation SQL, or enough evidence to claim that every historical mapping is complete.
+
+### PostgreSQL and validation
+
+- The preserved structure contains 11 tables and 24 views, with no enterprise rows exported.
+- **According to the author, all 24 views were executed and validated during the original project.** This portfolio records that historical account, but does not include per-view results or scripts, and does not claim that the views were rerun during this review.
+- Reviewing the SQL definition of `pbi.atendimento` clarified its lineage to `livechat.vw_atendimentos_bi_full`. The published dependency map is a structural representation; it does not replace the historical execution results.
+
+### Metrics and data quality
+
+- The screenshots show measure families for volume, CSAT, resolution, TMA/TPR, and BOT versus human service. They also show test-labeled measures and unclassified items; see the [metric catalog](metric-catalog.md).
+- The analysis separated CSAT by stars, text response, and satisfaction, and identified the eligible population. Eligibility, response, and positive evaluation are distinct stages; comparisons depend on explicit filters and denominators. No real response or comment is reproduced.
+- The synthetic fixture analysis showed that including invalid records can change average time measures. The validity policy must be stated and tested; the synthetic demo does not decide the original business rule.
+- The technical extract contains 202 DAX declarations. Full classification into used, helper, test, and draft measures remains pending; the labels visible in screenshots are only part of the inventory.
+- `chat_id` and `thread_id` represent different grains and appear as separate counts in the model. An analysis must not substitute one for the other or add their counts without defining the unit. An attendance can also involve more than one agent: before comparing agent-level volumes, decide whether to credit the primary agent, every participant, or responsibility intervals. If a chat is credited to two agents, agent totals may not add up to the distinct chat total.
+
+### Event exploration and responsibility rules
+
+- The event data was cross-referenced with chat/thread context and analytics dimensions to investigate assignment, messages, transfers, and changes in responsibility. This also helped investigate customers/chats with no observable interaction; the portfolio publishes no records or production counts.
+- Sampling event sequences helped explain cases whose meaning was not obvious from the event name alone, including transitions between responsible agents. This was qualitative exploration to form interpretations, not a statistical sample for estimating how often cases occur.
+- Responsibility rules had to consider event chronology and type, not only a display name or a single attendance field. The conversation recorded overlaps associated with internal notes; this is an edge case that needs explicit handling so the same interval is not assigned or counted twice.
+- For each event class, the rule should state whether it starts, transfers, ends, or merely documents participation. Internal notes must be distinguished from customer messages; ambiguous or overlapping sequences should be flagged for review. The package describes the learning without publishing note content, names, or real identifiers.
+- Events are more granular than chats/threads and may have multiple rows for one conversation. A direct join can multiply attendance rows and inflate metrics; check cardinality, aggregate events to the correct grain, or use distinct counts. Multi-valued tags can also multiply rows and may require a separate bridge structure for analysis.
+- Rare event categories should not be grouped automatically before their meaning is understood: they may distinguish no agent, human assignment, BOT handling, or other flows. “No observable interaction” also needs a precise definition (for example, no customer message, no human response, or no recorded event); these states are not equivalent.
+
+### Missed-chat classification quality
+
+- An exploratory review of the missed-chat list found candidate records with an analyst message before the chat closed. This indicated possible false positives in the classification rule; work on the next version was paused to revalidate the criterion.
+- This finding does not mean the production view was fixed. The portfolio records the identified issue and the next step without publishing records, SQL, or real counts.
+- The recommended consumption layer preserves the source and applies the revised rule in a separate projection. Before publishing a missed-chat rate, define what qualifies as missed, exclude or qualify activity before closure according to the approved rule, and validate the result without row multiplication from event joins.
+
+### Concurrency
+
+The concurrency metric **was not completed**. Work stopped when the company closed. It must be presented as unfinished work and a limitation, without a metric, result, or claim of completed validation.
+
+## Dashboard suggestions
+
+1. **Operations overview:** chat volume, BOT share, CSAT, and resolution, with time trends and filters by period and service type. Show denominators alongside rates.
+2. **BOT and human service:** classified chats, BOT closures, transfers to human service, human closures, and unattended chats. Use bars or a funnel only after confirming that categories and grain do not overlap.
+3. **CSAT and resolution:** eligible responses, respondents, positive evaluations, and rates by stars/text/satisfaction. Show each variant separately until a common definition is approved.
+4. **Service times:** average and median TMA/TPR in seconds, with readable formatting. Include trends and distributions so averages do not hide outliers.
+5. **Quality and coverage:** unmapped keys, aliases without identity, invalid records, missing fields, and count differences between layers. The public demo should use synthetic data only.
+6. **Event journey and responsibility:** a timeline of assignments, transitions, transfers, and messages; separate internal notes from customer messages; flag overlapping intervals and cases with no observable interaction for review. Use synthetic data and do not present concurrency as completed.
+7. **Missed-chat diagnostics:** candidate chats, analyst activity before closure, rare categories, and ambiguous cases, using distinct counts at the defined grain. This is a rule-validation view, not a final KPI while the definition remains unvalidated.
+
+## Next steps
+
+1. Reconcile screenshot labels with the 202 DAX declarations and report references; classify each measure as used, a dependency, a test, a draft, or unclassified.
+2. Compile the selected measures in Power BI Desktop, including the four corrected segmented formulas in the demo, and record results by service type. Current documentation does not claim that these four corrected formulas have been compiled.
+3. For every KPI, document its purpose, grain, numerator, denominator, filters, eligibility rules, treatment of null/invalid records, unit, and format.
+4. Confirm CSAT, resolution, closure, and transfer criteria and denominators. If no business owner is available, label decisions as explicit assumptions rather than approved rules.
+5. Document the responsibility decision table by event type and sequence, including internal notes, transitions, chats with no observable interaction, ties, and overlaps. Test the rules with synthetic cases and count ambiguities without double counting.
+6. Revalidate the `missed_chats` rule using authorized historical evidence and sequences with analyst activity before closure. Preserve the source view, document inclusions/exclusions, and compare distinct chat counts before creating a consumption layer. If that evidence is unavailable, keep the finding as a limitation and do not present the rate as a validated KPI; synthetic scenarios test the proposed rule but do not confirm production history.
+7. Complete and document the map `(house, operator key) → global analyst ID → team lead/supervisor`; test cross-house key collisions, unmapped aliases, homonyms, team changes, and orphan keys with synthetic data.
+8. Define each measure's grain and the attribution rule for chats with multiple agents. Test event and tag joins to prevent row multiplication, and make clear when agent totals are non-additive.
+9. Build the suggested dashboards and review filters, titles, denominators, accessibility, and consistency with the synthetic fixture.
+10. Keep concurrency marked as unfinished. Resuming it would require a new source/scope, definitions for temporal overlap, transfer handling, and validation criteria.
+11. In a future iteration, automate metric contracts and checks with dbt/Python, data-quality tests, and CI/CD, keeping these proposals separate from implemented features.
