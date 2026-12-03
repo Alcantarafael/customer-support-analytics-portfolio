@@ -8,7 +8,7 @@
 - Mapa de dependências derivado estaticamente do DDL, resumo agregado do inventário PBIP e histórico de execução/validação das 24 views conforme relato do autor.
 - Modelo vazio de dicionário, sem catálogo de colunas de origem.
 - Painel HTML autocontido e fixture de 12 linhas com dados sintéticos.
-- Exemplos DAX/M sintéticos e verificador estático; as quatro medidas corrigidas ainda não foram recompiladas no mecanismo DAX.
+- Exemplos DAX/M sintéticos e verificador estático. As quatro medidas corrigidas foram compiladas e avaliadas em modelo local sintético; o PBIX/PBIP correspondente permanece excluído desta publicação.
 
 ### Excluído
 
@@ -29,7 +29,7 @@ Uma busca automática por padrões comuns pode encontrar exposições óbvias, m
 - A dependency map inferred statically from DDL, an aggregate PBIP inventory summary, and the author's report that all 24 views were executed and validated during the original project.
 - A blank data dictionary template with no source column catalog.
 - A self-contained HTML dashboard and a 12-row synthetic fixture.
-- Synthetic DAX/M examples and a static validator; the four corrected measures have not been recompiled in the DAX engine.
+- Synthetic DAX/M examples and a static validator. The four corrected measures were compiled and evaluated in a local synthetic model; the corresponding PBIX/PBIP remains excluded from this release.
 
 ### Excluded
 
@@ -41,3 +41,4 @@ Uma busca automática por padrões comuns pode encontrar exposições óbvias, m
 - Original business rules, internal director/legal reports, security/status files, and private-repository access instructions.
 
 Automated searches for common patterns can identify obvious exposures but cannot prove anonymization or replace contextual review. This document describes technical limits; it is not an anonymization certification or legal opinion. Public scope is limited to the synthetic and conceptual materials included in this package.
+

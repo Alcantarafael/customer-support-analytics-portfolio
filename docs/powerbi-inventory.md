@@ -19,7 +19,7 @@ Os números abaixo são um resumo estático dos metadados revisados do projeto o
 
   A classificação serve para orientar revisão. “Nenhuma referência encontrada” não prova que uma medida esteja sem uso; os sinais não determinam se ela é ativa, teste ou rascunho.
 - 28 candidatos numéricos de metadados foram classificados pelo contexto: 27 eram larguras de coluna e um era uma referência técnica de bookmark. Os valores não foram publicados.
-- A demonstração sintética corrigiu quatro fórmulas segmentadas; a recompilação dessas fórmulas continua pendente. A simultaneidade não foi concluída antes do encerramento da empresa.
+- As quatro fórmulas segmentadas corrigidas da demonstração sintética foram compiladas e avaliadas no Power BI Desktop usando somente a fixture; os resultados por tipo constam em `synthetic-validation.md`. Isso não compila nem valida o inventário das 202 medidas originais. A simultaneidade não foi concluída antes do encerramento da empresa.
 
 ## English
 
@@ -40,5 +40,5 @@ The figures below are a static summary of reviewed metadata from the original pr
 
   This classification helps guide review. “No reference found” does not prove that a measure is unused; these signals do not determine whether a measure is active, a test, or a draft.
 - 28 numeric metadata candidates were classified by context: 27 were column widths and one was a technical bookmark reference. Their values were not published.
-- Four segmented formulas were corrected in the synthetic demo; recompilation is still pending. Concurrency was not completed before the company closed.
+- The four corrected segmented formulas in the synthetic demo were compiled and evaluated in Power BI Desktop using only the fixture; by-type results are documented in `synthetic-validation.md`. This does not compile or validate the 202 original measures. Concurrency was not completed before the company closed.
 

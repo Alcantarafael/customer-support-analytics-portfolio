@@ -39,8 +39,9 @@ flowchart LR
 - O pacote usa exemplos e agregados sintéticos; não contém registros empresariais nem nomes reais de clientes, analistas ou organizações.
 - SQL de origem, catálogo detalhado, extratos completos DAX/M e arquivos PBIP/PBIX foram excluídos.
 - O painel usa agregados sintéticos; os arquivos CSV e os exemplos DAX/M usam somente a fixture sintética.
-- As quatro medidas segmentadas corrigidas na demonstração ainda não foram recompiladas no mecanismo DAX; os resultados documentados são expectativas calculadas independentemente.
+- As quatro medidas segmentadas corrigidas foram compiladas e avaliadas no Power BI Desktop usando somente a fixture sintética; os resultados por tipo coincidiram com a aritmética independente. O arquivo PBIX local não faz parte desta publicação.
 - A simultaneidade não foi concluída antes do encerramento da empresa.
 - O escopo público está limitado aos materiais sintéticos e conceituais deste repositório. As regras exibidas são ilustrativas, não definições de negócio aprovadas.
 
 Consulte [`docs/security-and-scope.md`](docs/security-and-scope.md) e [`docs/technical-status.md`](docs/technical-status.md) antes de compartilhar.
+

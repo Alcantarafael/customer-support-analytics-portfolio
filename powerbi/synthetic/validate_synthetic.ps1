@@ -242,6 +242,7 @@ $summary = [ordered]@{
         tprSecondsValidOnly = [math]::Round($validTpr, 2)
     }
     expectedByType = @($byType)
-    engineValidation = 'Checagens estáticas dos filtros por tipo e aritmética independente passaram; recompilação no Power BI Desktop pendente / Static branch-filter assertions and independent fixture arithmetic passed; Power BI Desktop recompilation of the corrected formulas is pending.'
+    engineValidation = 'Este script PowerShell não compila DAX. As quatro fórmulas corrigidas foram compiladas e avaliadas localmente no Power BI Desktop; veja docs/synthetic-validation.md / This PowerShell script does not compile DAX. The four corrected formulas were compiled and evaluated locally in Power BI Desktop; see docs/synthetic-validation.md.'
 }
 $summary | ConvertTo-Json -Depth 5
+

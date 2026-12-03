@@ -38,8 +38,9 @@ flowchart LR
 - The package uses synthetic examples and aggregates; it contains no enterprise records or real customer, analyst, or organization names.
 - Source SQL, detailed catalog, full DAX/M extracts, and PBIP/PBIX files are excluded.
 - The dashboard uses synthetic aggregates; the CSV and DAX/M examples use only the synthetic fixture.
-- The four segmented measures corrected in the demo have not yet been recompiled in the DAX engine; documented results are independently calculated expectations.
+- The four segmented measures corrected in the demo were compiled and evaluated in Power BI Desktop using only the synthetic fixture; by-type results matched the independent arithmetic. The local PBIX file is not part of this release.
 - Concurrency was not completed before the company closed.
 - The public scope is limited to the synthetic and conceptual materials in this repository. Displayed rules are illustrative and are not approved business definitions.
 
 Read [`docs/security-and-scope.md`](docs/security-and-scope.md) and [`docs/technical-status.md`](docs/technical-status.md) before sharing.
+
