@@ -9,7 +9,7 @@
 - O extrato M contém sete expressões de nível superior, correspondentes em quantidade às seis partições e uma expressão compartilhada do TMDL. Os sete corpos coincidem após normalização de espaços/comentários, preservando literais. O extrato não identifica o nome associado a cada corpo e não foi compilado integralmente.
 - A fixture sintética tem 12 linhas e duas linhas de dimensão. O verificador estático passou em 2026-12-03.
 - Quatro medidas segmentadas da demonstração foram corrigidas, mas não puderam ser recompiladas no mecanismo DAX nesta sessão. A aritmética documentada é expectativa independente da fixture, não saída dessas fórmulas corrigidas.
-- Segundo relato do autor, as 24 views foram executadas e validadas durante o trabalho original. Esta revisão não repetiu as execuções e o pacote não contém os resultados ou roteiros individuais; não há teste de qualidade em nível de registro documentado aqui.
+- Segundo relato do autor, as 24 views foram executadas e validadas durante o trabalho original. Esta revisão não repetiu as execuções e o pacote não contém os resultados ou roteiros individuais. Uma revisão qualitativa posterior de `missed_chats` encontrou candidatos com mensagem de analista antes do encerramento, indicando possíveis falsos positivos; a revisão da versão seguinte foi pausada. Isso não comprova correção da view de produção nem substitui uma avaliação abrangente da qualidade dos registros.
 - A simultaneidade não foi concluída. O desenvolvimento foi interrompido com o encerramento da empresa.
 
 ## English
@@ -19,5 +19,5 @@
 - The M extract contains seven top-level expressions, matching six TMDL partitions and one shared expression. All seven code bodies match after whitespace/comment normalization, preserving literals. The extract does not identify the name associated with each body and was not compiled in full.
 - The synthetic fixture has 12 rows and two dimension rows. The static validator passed on 2026-12-03.
 - Four segmented demo measures were corrected but could not be recompiled in the DAX engine during this session. Documented arithmetic is an independent fixture expectation, not output from those corrected formulas.
-- According to the author, all 24 views were executed and validated during the original work. This review did not rerun them, and the package does not include individual results or test scripts; no record-level quality test is documented here.
+- According to the author, all 24 views were executed and validated during the original work. This review did not rerun them, and the package does not include individual results or test scripts. A later qualitative review of `missed_chats` found candidate records with an analyst message before closure, indicating possible false positives; work on the next version was paused for rule revalidation. This does not prove the production view was fixed or replace a comprehensive record-quality assessment.
 - Concurrency was not completed. Development stopped when the company closed.
