@@ -15,10 +15,12 @@ This document summarizes decisions and observations recorded in project conversa
 
 ### Identidade de analistas e hierarquia
 
-- Nome exibido não é identidade confiável: variações ortográficas podem representar a mesma pessoa, enquanto homônimos podem ser pessoas distintas.
-- A solução discutida foi manter uma referência curada com identificadores estáveis e associar aliases à identidade correta. A tabela de referência de hierarquia tinha 84 linhas que precisavam de associação manual a um TL; o Power Query pode aplicar essa relação por mesclagem, mas não consegue inferir a liderança.
-- A atribuição de IDs e líderes deve ser mantida uma vez na tabela de referência, com regra para aliases desconhecidos e histórico de mudanças, em vez de corrigir cada atendimento individualmente.
-- Os nomes usados nos exemplos da conversa não são reproduzidos neste portfólio.
+- O desenho discutido identifica cada operador em dois níveis: uma chave de origem **no escopo da casa** (conceitualmente, `(house_key, source_operator_key)`) e um `global_analyst_id` estável para reconhecer a mesma pessoa entre casas. A chave local não deve ser usada sozinha se puder se repetir em casas diferentes; a ligação para o ID global precisa vir de um mapeamento curado.
+- O fluxo conceitual é `chave da casa + chave do operador → mapa curado → ID global do analista → relação com TL/supervisor`. Assim, os atendimentos apontam para a identidade estável, e a dimensão organizacional aponta para a liderança. Nenhum ID, nome de casa ou relacionamento real é publicado.
+- A normalização de nomes é uma etapa de apresentação e resolução de aliases, não a chave de identidade. Variações de maiúsculas/minúsculas, abreviações, espaços ou grafia podem apontar para uma identidade já confirmada; homônimos devem permanecer como pessoas distintas quando a chave de origem assim indicar. Nome normalizado sozinho nunca deve unir pessoas.
+- Na conversa, foi esclarecido que o problema observado não era duplicidade de linhas de atendimento: eram registros divergentes do mesmo analista sob formas diferentes do nome. Portanto, a correção proposta é resolver duplicidade de **identidade/alias** com uma referência, sem deduplicar atendimentos válidos.
+- A referência de hierarquia tinha 84 linhas que precisavam de associação manual a um TL. O Power Query pode aplicar uma correspondência já definida por mesclagem; não consegue inferir a liderança. Casos não mapeados ou ambíguos devem ficar sinalizados para revisão, em vez de receber associação automática por nome.
+- As dimensões de agente, TL e supervisor e a proposta de identidade global são descritas aqui em nível conceitual. O pacote não contém a referência original, SQL de implementação ou evidência suficiente para afirmar que todo o mapeamento histórico esteja completo.
 
 ### PostgreSQL e validações
 
@@ -51,11 +53,11 @@ A métrica de simultaneidade **não foi concluída**. O desenvolvimento foi inte
 2. Compilar no Power BI Desktop as medidas selecionadas, incluindo as quatro fórmulas segmentadas corrigidas na demonstração, e registrar os resultados por tipo. A documentação atual não afirma que essas quatro fórmulas corrigidas já foram compiladas.
 3. Para cada KPI, registrar objetivo, grão, numerador, denominador, filtros, regras de elegibilidade, tratamento de nulos/inválidos, unidade e formato.
 4. Confirmar os critérios de CSAT, resolução, encerramento e transferência. Se não houver responsável de negócio disponível, marcar as decisões como hipóteses explícitas, não como regras aprovadas.
-5. Completar e registrar a atribuição da tabela de referência de analistas/TLs; testar aliases não mapeados, homônimos, mudanças de equipe e chaves órfãs usando dados sintéticos.
+5. Completar e registrar o mapa `(casa, chave do operador) → ID global do analista → TL/supervisor`; testar colisões de chaves entre casas, aliases não mapeados, homônimos, mudanças de equipe e chaves órfãs usando dados sintéticos.
 6. Construir os dashboards sugeridos e revisar filtros, títulos, denominadores, acessibilidade e coerência visual com a fixture sintética.
 7. Manter simultaneidade como item não concluído. Uma retomada exigiria nova fonte/escopo, definição de sobreposição temporal, tratamento de transferências e critérios de validação.
 8. Em uma evolução futura, automatizar os contratos e verificações com dbt/Python, testes de qualidade e CI/CD, sem misturar essas propostas com funcionalidades já implementadas.
 
 ## English summary
 
-The project demonstrates a non-destructive PostgreSQL-to-Power BI workflow, structural lineage, curated analyst identity mapping, and operational metric design. The original 24 views were executed and validated during the project according to the author; this package does not contain per-view evidence or claim to have rerun them. The screenshot metric names are a partial inventory, not validated KPI definitions. The concurrency metric was left unfinished when the company closed. Use synthetic data for demonstrations and keep all unresolved formulas and business definitions clearly labeled.
+The project demonstrates a non-destructive PostgreSQL-to-Power BI workflow, structural lineage, and a two-level analyst identity design: a house-scoped source key mapped to a stable global analyst ID, then to team-lead/supervisor dimensions. Name normalization handles confirmed aliases; it does not merge people by name alone. The original issue was divergent name variants, not duplicate attendance rows. The original 24 views were executed and validated during the project according to the author; this package does not contain per-view evidence or claim to have rerun them. The screenshot metric names are a partial inventory, not validated KPI definitions. The concurrency metric was left unfinished when the company closed. Use synthetic data for demonstrations and keep all unresolved formulas and business definitions clearly labeled.
