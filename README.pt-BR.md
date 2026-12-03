@@ -6,7 +6,7 @@ Projeto de engenharia analítica para demonstrar organização de dados de atend
 
 ## O que este portfólio contém
 
-- Um painel HTML autocontido com dados agregados sintéticos.
+- Painéis HTML autocontidos em português e inglês com dados agregados sintéticos.
 - Um diagrama conceitual da arquitetura, com a composição geral dos schemas.
 - Mapa de dependências inferidas e resumo do inventário do Power BI.
 - Catálogo dos rótulos de métricas vistos nas capturas, com limites de interpretação.
@@ -15,6 +15,7 @@ Projeto de engenharia analítica para demonstrar organização de dados de atend
 - Documentação de validação, escopo, limitações e segurança.
 
 [Abrir o painel demonstrativo sintético](powerbi/dashboard-synthetic.html).
+O painel também está disponível em [inglês](powerbi/dashboard-synthetic.en.html).
 
 Veja a [arquitetura detalhada](docs/architecture.md) e o [modelo vazio de dicionário de dados](docs/data-dictionary-template.md).
 Consulte também o [mapa de dependências](docs/dependencies.md), o [inventário do Power BI](docs/powerbi-inventory.md) e a [validação sintética](docs/synthetic-validation.md).

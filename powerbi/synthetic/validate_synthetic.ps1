@@ -1,3 +1,5 @@
+# Verifica a fixture sintética com checagens estáticas e aritmética independente.
+# Validates the synthetic fixture with static checks and independent arithmetic.
 $ErrorActionPreference = 'Stop'
 
 $root = $PSScriptRoot
@@ -113,6 +115,8 @@ foreach ($expectedRow in $expectedByType) {
 $measureNames = @([regex]::Matches($dax, '(?m)^\s*(DC .+?)\s*=\s*$') | ForEach-Object { $_.Groups[1].Value.Trim() })
 if ($measureNames.Count -ne 16) { throw "Expected 16 DAX declarations; found $($measureNames.Count)." }
 
+# Verifica o balanceamento dos delimitadores, ignorando strings e comentários //. É uma
+# checagem léxica; o Power BI Desktop ainda precisa compilar e avaliar o DAX.
 # Check delimiter balance while ignoring quoted strings and // comments. This is a
 # lexical sanity check only; Power BI Desktop must still compile and evaluate DAX.
 $delimiterStack = [System.Collections.Generic.List[char]]::new()

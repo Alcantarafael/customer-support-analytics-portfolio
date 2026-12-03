@@ -1,4 +1,5 @@
 # Keep source, real exports, report files, credentials, and local artifacts out.
+# Mantenha fora arquivos de origem, exportações reais, relatórios, credenciais e artefatos locais.
 *.csv
 !powerbi/synthetic/SyntheticSupportCases.csv
 !powerbi/synthetic/dAtendimento.csv

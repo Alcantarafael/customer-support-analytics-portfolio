@@ -4,9 +4,13 @@ Dependências inferidas das referências qualificadas nas definições das views
 
 Este mapa é uma leitura estática do DDL e documenta nomes de objetos e dependências inferidas, sem definições SQL nem registros. Segundo relato do autor, as 24 views foram executadas e validadas durante o trabalho original; este mapa não reproduz os resultados individuais dessas validações.
 
+Dependencies are inferred from qualified references in the view definitions. Validate ordering and business rules before any reconstruction; `pbi` may depend on objects in `livechat`.
+
 This map is a static reading of the DDL and documents object names and inferred dependencies, without SQL definitions or records. According to the author, all 24 views were executed and validated during the original work; this map does not reproduce the individual validation results.
 
 ## Chaves estrangeiras / Foreign keys
+
+Relações de chave estrangeira / Foreign-key relationships:
 
 | Origem / Source | Destino / Target |
 |---|---|
@@ -19,6 +23,8 @@ This map is a static reading of the DDL and documents object names and inferred 
 | `pbi.dim_agente.tl_id` | `pbi.dim_tl.tl_id` |
 
 ## Dependências de views / View dependencies
+
+Cada linha lista uma view e os objetos referenciados em sua definição. Object names are preserved exactly as identifiers from the source DDL.
 
 | View | Depende de / Depends on |
 |---|---|

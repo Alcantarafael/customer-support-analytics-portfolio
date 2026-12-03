@@ -1,3 +1,5 @@
+// Transforma a fixture sintética para o modelo demonstrativo do Power BI.
+// Transforms the synthetic fixture for the Power BI demo model.
 let
     Source = #table(
         type table [

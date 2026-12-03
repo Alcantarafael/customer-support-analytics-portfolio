@@ -6,7 +6,7 @@ An analytics engineering project demonstrating the organization of support data 
 
 ## What this portfolio contains
 
-- A self-contained HTML dashboard with synthetic aggregate values.
+- Self-contained Portuguese and English HTML dashboards with synthetic aggregate values.
 - A conceptual architecture diagram with high-level schema composition.
 - An inferred dependency map and a Power BI inventory summary.
 - A catalog of metric labels visible in screenshots, with interpretation limits.
@@ -14,7 +14,7 @@ An analytics engineering project demonstrating the organization of support data 
 - A synthetic fixture with a Power Query transformation, demonstration DAX measures, and a static validator.
 - Documentation on synthetic validation, scope, limitations, and security.
 
-[Open the synthetic demo dashboard](powerbi/dashboard-synthetic.html).
+[Open the synthetic demo dashboard in English](powerbi/dashboard-synthetic.en.html) ([Português](powerbi/dashboard-synthetic.html)).
 
 See the [detailed architecture](docs/architecture.md) and the [blank data dictionary template](docs/data-dictionary-template.md).
 Also see the [dependency map](docs/dependencies.md), [Power BI inventory](docs/powerbi-inventory.md), and [synthetic validation](docs/synthetic-validation.md).
