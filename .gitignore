@@ -1,5 +1,7 @@
 # Keep source, real exports, report files, credentials, and local artifacts out.
 *.csv
+!powerbi/synthetic/SyntheticSupportCases.csv
+!powerbi/synthetic/dAtendimento.csv
 *.tsv
 *.parquet
 *.sql

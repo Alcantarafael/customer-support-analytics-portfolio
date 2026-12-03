@@ -1,0 +1,160 @@
+// Synthetic demo measures. Model and values are synthetic; formulas are provisional.
+
+DC Volume Total =
+DISTINCTCOUNT ( SyntheticSupportCases[chat_id] )
+
+DC Volume Humano =
+CALCULATE ( [DC Volume Total], SyntheticSupportCases[tipo_atendimento_dc] = "Humano" )
+
+DC Volume BOT =
+CALCULATE ( [DC Volume Total], SyntheticSupportCases[tipo_atendimento_dc] = "Bot" )
+
+DC % Retenção BOT =
+DIVIDE ( [DC Volume BOT], [DC Volume Total] )
+
+DC Dias com Dado =
+DISTINCTCOUNT ( SyntheticSupportCases[Data] )
+
+DC Média Volume por Dia =
+DIVIDE ( [DC Volume Total], [DC Dias com Dado] )
+
+DC Volume Escopo =
+SWITCH (
+    SELECTEDVALUE ( dAtendimento[Tipo] ),
+    "Humano", [DC Volume Humano],
+    "BOT", [DC Volume BOT],
+    [DC Volume Total]
+)
+
+DC Resp. CSAT =
+VAR _tipo = SELECTEDVALUE ( dAtendimento[Tipo] )
+RETURN
+    SWITCH (
+        _tipo,
+        "Humano",
+            CALCULATE (
+                COUNTROWS ( SyntheticSupportCases ),
+                SyntheticSupportCases[chat_valido] = TRUE (),
+                SyntheticSupportCases[csat_nota] >= 1,
+                SyntheticSupportCases[tipo_atendimento_dc] = "Humano"
+            ),
+        "BOT",
+            CALCULATE (
+                COUNTROWS ( SyntheticSupportCases ),
+                SyntheticSupportCases[chat_valido] = TRUE (),
+                SyntheticSupportCases[csat_nota] >= 1,
+                SyntheticSupportCases[tipo_atendimento_dc] = "Bot"
+            ),
+        CALCULATE (
+            COUNTROWS ( SyntheticSupportCases ),
+            SyntheticSupportCases[chat_valido] = TRUE (),
+            SyntheticSupportCases[csat_nota] >= 1
+        )
+    )
+
+DC Satisfeitos CSAT =
+VAR _tipo = SELECTEDVALUE ( dAtendimento[Tipo] )
+RETURN
+    SWITCH (
+        _tipo,
+        "Humano",
+            CALCULATE (
+                COUNTROWS ( SyntheticSupportCases ),
+                SyntheticSupportCases[chat_valido] = TRUE (),
+                SyntheticSupportCases[csat_nota] >= 4,
+                SyntheticSupportCases[tipo_atendimento_dc] = "Humano"
+            ),
+        "BOT",
+            CALCULATE (
+                COUNTROWS ( SyntheticSupportCases ),
+                SyntheticSupportCases[chat_valido] = TRUE (),
+                SyntheticSupportCases[csat_nota] >= 4,
+                SyntheticSupportCases[tipo_atendimento_dc] = "Bot"
+            ),
+        CALCULATE (
+            COUNTROWS ( SyntheticSupportCases ),
+            SyntheticSupportCases[chat_valido] = TRUE (),
+            SyntheticSupportCases[csat_nota] >= 4
+        )
+    )
+
+DC Nota Média CSAT (as-coded) =
+DIVIDE ( [DC Satisfeitos CSAT], [DC Resp. CSAT] )
+
+DC % Respostas CSAT =
+DIVIDE ( [DC Resp. CSAT], [DC Volume Escopo] )
+
+DC Resp. Resolução =
+VAR _tipo = SELECTEDVALUE ( dAtendimento[Tipo] )
+RETURN
+    SWITCH (
+        _tipo,
+        "Humano",
+            CALCULATE (
+                COUNTROWS ( SyntheticSupportCases ),
+                SyntheticSupportCases[chat_valido] = TRUE (),
+                SyntheticSupportCases[pos_resolvido] IN { "Sim", "Não" },
+                SyntheticSupportCases[tipo_atendimento_dc] = "Humano"
+            ),
+        "BOT",
+            CALCULATE (
+                COUNTROWS ( SyntheticSupportCases ),
+                SyntheticSupportCases[chat_valido] = TRUE (),
+                SyntheticSupportCases[pos_resolvido] IN { "Sim", "Não" },
+                SyntheticSupportCases[tipo_atendimento_dc] = "Bot"
+            ),
+        CALCULATE (
+            COUNTROWS ( SyntheticSupportCases ),
+            SyntheticSupportCases[chat_valido] = TRUE (),
+            SyntheticSupportCases[pos_resolvido] IN { "Sim", "Não" }
+        )
+    )
+
+DC Resolvidos =
+VAR _tipo = SELECTEDVALUE ( dAtendimento[Tipo] )
+RETURN
+    SWITCH (
+        _tipo,
+        "Humano",
+            CALCULATE (
+                COUNTROWS ( SyntheticSupportCases ),
+                SyntheticSupportCases[chat_valido] = TRUE (),
+                SyntheticSupportCases[pos_resolvido] = "Sim",
+                SyntheticSupportCases[tipo_atendimento_dc] = "Humano"
+            ),
+        "BOT",
+            CALCULATE (
+                COUNTROWS ( SyntheticSupportCases ),
+                SyntheticSupportCases[chat_valido] = TRUE (),
+                SyntheticSupportCases[pos_resolvido] = "Sim",
+                SyntheticSupportCases[tipo_atendimento_dc] = "Bot"
+            ),
+        CALCULATE (
+            COUNTROWS ( SyntheticSupportCases ),
+            SyntheticSupportCases[chat_valido] = TRUE (),
+            SyntheticSupportCases[pos_resolvido] = "Sim"
+        )
+    )
+
+DC % Resolução =
+DIVIDE ( [DC Resolvidos], [DC Resp. Resolução] )
+
+DC TMA (seg) =
+IF (
+    SELECTEDVALUE ( dAtendimento[Tipo] ) = "BOT",
+    BLANK (),
+    CALCULATE (
+        AVERAGE ( SyntheticSupportCases[chat_duracao_total] ),
+        SyntheticSupportCases[tipo_atendimento_dc] = "Humano"
+    )
+)
+
+DC TPR (seg) =
+IF (
+    SELECTEDVALUE ( dAtendimento[Tipo] ) = "BOT",
+    BLANK (),
+    CALCULATE (
+        AVERAGE ( SyntheticSupportCases[primeira_resposta_seg] ),
+        SyntheticSupportCases[tipo_atendimento_dc] = "Humano"
+    )
+)

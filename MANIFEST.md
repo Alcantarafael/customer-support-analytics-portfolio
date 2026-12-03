@@ -7,16 +7,20 @@
 - `README.pt-BR.md` — apresentação em português.
 - `README.md` — presentation in English.
 - `docs/architecture.md` — arquitetura conceitual bilíngue com schemas e contagens de objetos.
+- `docs/dependencies.md` — dependências de objetos inferidas do DDL, sem validação de execução.
 - `docs/data-dictionary-template.md` — modelo vazio e bilíngue, sem catálogo de colunas de origem.
+- `docs/powerbi-inventory.md` — resumo agregado de metadados e validações estáticas do Power BI.
+- `docs/synthetic-validation.md` — resultados e limites da fixture sintética.
 - `docs/technical-status.md` — factual scope and validation limits.
 - `docs/security-and-scope.md` — included and excluded material.
 - `powerbi/dashboard-synthetic.html` — self-contained synthetic dashboard.
+- `powerbi/synthetic/` — fixture CSV, M, DAX e verificador estáticos inteiramente sintéticos.
 
 ## Fora do pacote / Excluded from the package
 
-Não estão incluídos SQL de origem, dicionário detalhado de colunas, medidas DAX, consultas M extraídas, PBIP/PBIX, linhas empresariais ou relatórios internos.
+Não estão incluídos SQL de origem, dicionário detalhado de colunas, extratos DAX/M originais, PBIP/PBIX, registros empresariais, regras de negócio originais, relatórios internos de diretoria/jurídico ou instruções de acesso a repositórios privados. Os exemplos DAX/M incluídos operam somente sobre a fixture sintética e permanecem sujeitos aos limites documentados.
 
-The package excludes source SQL, the detailed column dictionary, DAX measures, extracted M queries, PBIP/PBIX files, enterprise rows, and internal reports.
+The package excludes source SQL, the detailed column dictionary, original DAX/M extracts, PBIP/PBIX files, enterprise records, original business rules, internal director/legal reports, and private-repository access instructions. Included DAX/M examples operate only on the synthetic fixture and remain subject to the documented limits.
 
 ## Integridade e triagem
 

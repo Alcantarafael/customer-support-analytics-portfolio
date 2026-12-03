@@ -1,0 +1,13 @@
+chat_id,data_chat_inicio,tipo_atendimento_dc,chat_valido,csat_nota,pos_resolvido,chat_duracao_total,primeira_resposta_seg
+SYNTH_CHAT_001,2026-01-01T09:05:30,Humano,true,5,Sim,300,30
+SYNTH_CHAT_002,2026-01-01T10:15:00,Humano,true,4,Sim,180,40
+SYNTH_CHAT_003,2026-01-01T11:30:00,Humano,true,2,Não,420,120
+SYNTH_CHAT_004,2026-01-01T12:10:00,Bot,true,5,Sim,100,10
+SYNTH_CHAT_005,2026-01-01T13:45:00,Bot,true,3,Sim,90,12
+SYNTH_CHAT_006,2026-01-02T08:20:00,Humano,true,4,Sim,240,45
+SYNTH_CHAT_007,2026-01-02T09:00:00,Bot,true,1,Não,110,20
+SYNTH_CHAT_008,2026-01-02T10:05:00,Humano,false,5,Sim,600,200
+SYNTH_CHAT_009,2026-01-03T14:00:00,Humano,true,,,360,60
+SYNTH_CHAT_010,2026-01-03T15:30:00,Bot,true,4,Sim,80,8
+SYNTH_CHAT_011,2026-01-03T16:45:00,Humano,true,4,Não,300,90
+SYNTH_CHAT_012,2026-01-04T18:10:00,Bot,true,,,70,0

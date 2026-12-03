@@ -8,11 +8,15 @@ Projeto de engenharia analítica para demonstrar organização de dados de atend
 
 - Um painel HTML autocontido com dados agregados sintéticos.
 - Um diagrama conceitual da arquitetura, com a composição geral dos schemas.
-- Documentação curta sobre escopo, limitações e segurança.
+- Mapa de dependências inferidas e resumo do inventário do Power BI.
+- Uma fixture sintética com transformação Power Query, medidas DAX de demonstração e verificador estático.
+- Documentação de validação, escopo, limitações e segurança.
 
 [Abrir o painel demonstrativo sintético](powerbi/dashboard-synthetic.html).
 
 Veja a [arquitetura detalhada](docs/architecture.md) e o [modelo vazio de dicionário de dados](docs/data-dictionary-template.md).
+Consulte também o [mapa de dependências](docs/dependencies.md), o [inventário do Power BI](docs/powerbi-inventory.md) e a [validação sintética](docs/synthetic-validation.md).
+Os arquivos de transformação, medidas demonstrativas e fixture estão descritos em [powerbi/synthetic](powerbi/synthetic/README.md).
 
 O painel é uma demonstração, não uma reprodução fiel do relatório empresarial nem uma fotografia de resultados de produção. As regras exibidas são ilustrativas e ainda não estão aprovadas como definições de negócio.
 
@@ -30,7 +34,8 @@ flowchart LR
 
 - O pacote usa exemplos e agregados sintéticos; não contém registros empresariais nem nomes reais de clientes, analistas ou organizações.
 - SQL de origem, catálogo detalhado, extratos completos DAX/M e arquivos PBIP/PBIX foram excluídos.
-- As métricas e o painel usam apenas agregados sintéticos.
+- O painel usa agregados sintéticos; os arquivos CSV e os exemplos DAX/M usam somente a fixture sintética.
+- As quatro medidas segmentadas corrigidas na demonstração ainda não foram recompiladas no mecanismo DAX; os resultados documentados são expectativas calculadas independentemente.
 - A simultaneidade permanece em desenvolvimento.
 - O escopo público está limitado aos materiais sintéticos e conceituais deste repositório. As regras exibidas são ilustrativas, não definições de negócio aprovadas.
 
