@@ -1,0 +1,35 @@
+# Customer Support Analytics — portfólio
+
+[English](README.md)
+
+Projeto de engenharia analítica para demonstrar organização de dados de atendimento e visualização de indicadores operacionais.
+
+## O que este portfólio contém
+
+- Um painel HTML autocontido com dados agregados sintéticos.
+- Um diagrama conceitual da arquitetura.
+- Documentação curta sobre escopo, limitações e segurança.
+
+[Abrir o painel demonstrativo sintético](powerbi/dashboard-synthetic.html).
+
+O painel é uma demonstração, não uma reprodução fiel do relatório empresarial nem uma fotografia de resultados de produção. As regras exibidas são ilustrativas e ainda não estão aprovadas como definições de negócio.
+
+## Arquitetura conceitual
+
+```mermaid
+flowchart LR
+    S[Fontes de atendimento] --> P[(PostgreSQL)]
+    P --> N[Camada normalizada]
+    N --> A[Camada analítica]
+    A --> B[Power BI]
+```
+
+## Limites desta versão
+
+- O pacote usa exemplos e agregados sintéticos; não contém registros empresariais nem nomes reais de clientes, analistas ou organizações.
+- SQL de origem, catálogo detalhado, extratos completos DAX/M e arquivos PBIP/PBIX foram excluídos.
+- As métricas e o painel usam apenas agregados sintéticos.
+- A simultaneidade permanece em desenvolvimento.
+- O escopo público está limitado aos materiais sintéticos e conceituais deste repositório. As regras exibidas são ilustrativas, não definições de negócio aprovadas.
+
+Consulte [`docs/security-and-scope.md`](docs/security-and-scope.md) e [`docs/technical-status.md`](docs/technical-status.md) antes de compartilhar.
