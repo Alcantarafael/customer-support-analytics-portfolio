@@ -10,7 +10,7 @@ $daxPath = Join-Path $root 'synthetic_measures.dax'
 
 foreach ($path in @($csvPath, $dimensionPath, $mPath, $daxPath)) {
     if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
-        throw "Required synthetic validation input is missing: $([IO.Path]::GetFileName($path))"
+        throw "Entrada sintética obrigatória ausente / Required synthetic validation input is missing: $([IO.Path]::GetFileName($path))"
     }
 }
 
@@ -19,14 +19,14 @@ $dimensionRows = @(Import-Csv -LiteralPath $dimensionPath -Delimiter ';' -Encodi
 $m = Get-Content -LiteralPath $mPath -Raw
 $dax = Get-Content -LiteralPath $daxPath -Raw
 
-if ($rows.Count -ne 12) { throw "Expected 12 synthetic rows; found $($rows.Count)." }
-if ($dimensionRows.Count -ne 2) { throw "Expected 2 synthetic dAtendimento rows; found $($dimensionRows.Count)." }
+if ($rows.Count -ne 12) { throw "Esperadas 12 linhas sintéticas; encontradas $($rows.Count) / Expected 12 synthetic rows; found $($rows.Count)." }
+if ($dimensionRows.Count -ne 2) { throw "Esperadas 2 linhas da dAtendimento sintética; encontradas $($dimensionRows.Count) / Expected 2 synthetic dAtendimento rows; found $($dimensionRows.Count)." }
 if (@($dimensionRows[0].PSObject.Properties.Name) -notcontains 'Tipo' -or @($dimensionRows[0].PSObject.Properties.Name) -notcontains 'Ordem') {
-    throw 'Synthetic dAtendimento must contain Tipo and Ordem columns.'
+    throw 'A dAtendimento sintética deve conter as colunas Tipo e Ordem / Synthetic dAtendimento must contain Tipo and Ordem columns.'
 }
 if ($dimensionRows[0].Tipo -ne 'Humano' -or [int]$dimensionRows[0].Ordem -ne 1 -or
     $dimensionRows[1].Tipo -ne 'BOT' -or [int]$dimensionRows[1].Ordem -ne 2) {
-    throw 'Synthetic dAtendimento must contain Humano/1 followed by BOT/2.'
+    throw 'A dAtendimento sintética deve conter Humano/1 seguido de BOT/2 / Synthetic dAtendimento must contain Humano/1 followed by BOT/2.'
 }
 
 $requiredColumns = @(
@@ -35,7 +35,7 @@ $requiredColumns = @(
 )
 $actualColumns = @($rows[0].PSObject.Properties.Name)
 foreach ($column in $requiredColumns) {
-    if ($column -notin $actualColumns) { throw "Required fixture column is missing: $column" }
+    if ($column -notin $actualColumns) { throw "Coluna obrigatória ausente na fixture: $column / Required fixture column is missing: $column" }
 }
 
 $parsed = foreach ($row in $rows) {
@@ -107,13 +107,13 @@ foreach ($expectedRow in $expectedByType) {
     $observedRow = @($byType | Where-Object type -eq $expectedRow.type)[0]
     foreach ($property in @('chats', 'validCsatResponses', 'satisfiedCsat', 'csatSharePct', 'resolutionAnswers', 'resolved', 'resolutionRatePct')) {
         if ($observedRow.$property -ne $expectedRow.$property) {
-            throw "Unexpected $property for $($expectedRow.type): expected $($expectedRow.$property), got $($observedRow.$property)."
+            throw "Valor inesperado para $property em $($expectedRow.type): esperado $($expectedRow.$property), obtido $($observedRow.$property) / Unexpected $property for $($expectedRow.type): expected $($expectedRow.$property), got $($observedRow.$property)."
         }
     }
 }
 
 $measureNames = @([regex]::Matches($dax, '(?m)^\s*(DC .+?)\s*=\s*$') | ForEach-Object { $_.Groups[1].Value.Trim() })
-if ($measureNames.Count -ne 16) { throw "Expected 16 DAX declarations; found $($measureNames.Count)." }
+if ($measureNames.Count -ne 16) { throw "Esperadas 16 declarações DAX; encontradas $($measureNames.Count) / Expected 16 DAX declarations; found $($measureNames.Count)." }
 
 # Verifica o balanceamento dos delimitadores, ignorando strings e comentários //. É uma
 # checagem léxica; o Power BI Desktop ainda precisa compilar e avaliar o DAX.
@@ -143,29 +143,29 @@ for ($i = 0; $i -lt $dax.Length; $i++) {
         continue
     }
     if ($ch -eq ')' -or $ch -eq '}' -or $ch -eq ']') {
-        if ($delimiterStack.Count -eq 0) { throw "Unmatched DAX closing delimiter '$ch'." }
+        if ($delimiterStack.Count -eq 0) { throw "Delimitador de fechamento DAX sem par: '$ch' / Unmatched DAX closing delimiter '$ch'." }
         $open = $delimiterStack[$delimiterStack.Count - 1]
         $matches = ($open -eq '(' -and $ch -eq ')') -or ($open -eq '{' -and $ch -eq '}') -or ($open -eq '[' -and $ch -eq ']')
-        if (-not $matches) { throw "Mismatched DAX delimiters '$open' and '$ch'." }
+        if (-not $matches) { throw "Delimitadores DAX incompatíveis: '$open' e '$ch' / Mismatched DAX delimiters '$open' and '$ch'." }
         $delimiterStack.RemoveAt($delimiterStack.Count - 1)
     }
 }
-if ($inString) { throw 'Unterminated DAX string literal.' }
-if ($delimiterStack.Count -ne 0) { throw 'Unclosed DAX delimiter found.' }
+if ($inString) { throw 'Literal de texto DAX sem fechamento / Unterminated DAX string literal.' }
+if ($delimiterStack.Count -ne 0) { throw 'Foi encontrado delimitador DAX sem fechamento / Unclosed DAX delimiter found.' }
 
 $mColumns = @('Data', 'Hora_chat', 'Hora_inicio', 'Minutos_inicio', 'Segundos_inicio', 'dia_semana_nome', 'Semana_ano', 'mes_nome', 'Ano_Mês')
 foreach ($column in $mColumns) {
-    if ($m -notmatch [regex]::Escape('"' + $column + '"')) { throw "Expected derived M column is missing: $column" }
+    if ($m -notmatch [regex]::Escape('"' + $column + '"')) { throw "Coluna derivada M ausente: $column / Expected derived M column is missing: $column" }
 }
-if ($m -notmatch '(?m)^\s*in\s+AddedYearMonth\s*$') { throw 'M query does not return the expected final step AddedYearMonth.' }
+if ($m -notmatch '(?m)^\s*in\s+AddedYearMonth\s*$') { throw 'A consulta M não retorna a etapa final esperada AddedYearMonth / M query does not return the expected final step AddedYearMonth.' }
 
 $referencedColumns = @([regex]::Matches($dax, 'SyntheticSupportCases\[([^\]]+)\]') | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique)
 $knownColumns = @($requiredColumns + $mColumns)
 foreach ($column in $referencedColumns) {
-    if ($column -notin $knownColumns) { throw "DAX references a column outside the synthetic fixture/M output: $column" }
+    if ($column -notin $knownColumns) { throw "DAX referencia uma coluna fora da fixture sintética/saída M / DAX references a column outside the synthetic fixture/M output: $column" }
 }
 if ($dax -match '(?i)\b(?:\d{1,3}(?:\.\d{1,3}){3}|@[A-Z0-9.-]+\.[A-Z]{2,})\b') {
-    throw 'Unexpected host, IPv4 address, or email-like value found in synthetic DAX.'
+    throw 'Valor inesperado de host, IPv4 ou e-mail encontrado no DAX sintético / Unexpected host, IPv4 address, or email-like value found in synthetic DAX.'
 }
 
 $segmentedMeasures = @(
@@ -177,16 +177,16 @@ $segmentedMeasures = @(
 foreach ($measureName in $segmentedMeasures) {
     $pattern = '(?ms)^' + [regex]::Escape($measureName) + '\s*=\s*.*?(?=^DC .+?\s*=\s*$|\z)'
     $match = [regex]::Match($dax, $pattern)
-    if (-not $match.Success) { throw "Segmented DAX measure is missing: $measureName" }
+    if (-not $match.Success) { throw "Medida DAX segmentada ausente / Segmented DAX measure is missing: $measureName" }
     $block = $match.Value
     if ($block -match '(?i)CALCULATE\s*\(\s*_base\b') {
-        throw "Measure '$measureName' applies a filter to a precomputed scalar variable."
+        throw "A medida '$measureName' aplica filtro a uma variável escalar pré-calculada / Measure '$measureName' applies a filter to a precomputed scalar variable."
     }
     if ($block -notmatch '(?s)"Humano".*?SyntheticSupportCases\[tipo_atendimento_dc\]\s*=\s*"Humano"') {
-        throw "Measure '$measureName' lacks a human-type filter in its Human branch."
+        throw "A medida '$measureName' não filtra o tipo humano no ramo Humano / Measure '$measureName' lacks a human-type filter in its Human branch."
     }
     if ($block -notmatch '(?s)"BOT".*?SyntheticSupportCases\[tipo_atendimento_dc\]\s*=\s*"Bot"') {
-        throw "Measure '$measureName' lacks a bot-type filter in its BOT branch."
+        throw "A medida '$measureName' não filtra o tipo BOT no ramo BOT / Measure '$measureName' lacks a bot-type filter in its BOT branch."
     }
 }
 
@@ -211,7 +211,7 @@ $actual = [ordered]@{
     resolved = $resolved.Count
 }
 foreach ($key in $expected.Keys) {
-    if ($actual[$key] -ne $expected[$key]) { throw "Unexpected synthetic metric '$key': expected $($expected[$key]), got $($actual[$key])." }
+    if ($actual[$key] -ne $expected[$key]) { throw "Métrica sintética inesperada '$key': esperado $($expected[$key]), obtido $($actual[$key]) / Unexpected synthetic metric '$key': expected $($expected[$key]), got $($actual[$key])." }
 }
 
 $summary = [ordered]@{
@@ -242,6 +242,6 @@ $summary = [ordered]@{
         tprSecondsValidOnly = [math]::Round($validTpr, 2)
     }
     expectedByType = @($byType)
-    engineValidation = 'Static branch-filter assertions and independent fixture arithmetic passed. Power BI Desktop recompilation of the corrected formulas is pending.'
+    engineValidation = 'Checagens estáticas dos filtros por tipo e aritmética independente passaram; recompilação no Power BI Desktop pendente / Static branch-filter assertions and independent fixture arithmetic passed; Power BI Desktop recompilation of the corrected formulas is pending.'
 }
 $summary | ConvertTo-Json -Depth 5
