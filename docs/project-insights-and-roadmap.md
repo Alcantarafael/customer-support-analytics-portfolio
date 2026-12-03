@@ -1,0 +1,61 @@
+# Insights e próximos passos / Insights and next steps
+
+Este documento reúne decisões e observações registradas nas conversas do projeto. Nomes pessoais, valores de registros, contatos e mapeamentos reais foram omitidos. Quando um ponto depende de relato do autor ou de leitura estática, isso é indicado.
+
+This document summarizes decisions and observations recorded in project conversations. Personal names, record values, contact details, and real mappings are omitted. Points based on the author's report or static inspection are labeled accordingly.
+
+## Insights do projeto
+
+### Arquitetura e limpeza
+
+- A decisão de preservar a fonte e trabalhar na camada analítica evita alterações diretas nas tabelas operacionais.
+- `pbi.atendimento` é uma **view** no schema `pbi`, não um schema nem uma tabela de edição. A definição analisada usa `livechat.vw_atendimentos_bi_full` como origem, seleciona campos e cria aliases. Um alias muda o nome exposto pela view; não altera por si só o valor nem a fonte.
+- A consulta de metadados da view identificou 80 colunas marcadas como capazes de aceitar `NULL`. Isso descreve a nulabilidade da saída da view, não a taxa de valores ausentes nos registros.
+- A conversa também levantou correções de rótulos de colunas. Antes de renomear qualquer campo, é necessário confirmar a semântica dos valores e fazer a mudança numa camada controlada, mantendo a origem preservada.
+
+### Identidade de analistas e hierarquia
+
+- Nome exibido não é identidade confiável: variações ortográficas podem representar a mesma pessoa, enquanto homônimos podem ser pessoas distintas.
+- A solução discutida foi manter uma referência curada com identificadores estáveis e associar aliases à identidade correta. A tabela de referência de hierarquia tinha 84 linhas que precisavam de associação manual a um TL; o Power Query pode aplicar essa relação por mesclagem, mas não consegue inferir a liderança.
+- A atribuição de IDs e líderes deve ser mantida uma vez na tabela de referência, com regra para aliases desconhecidos e histórico de mudanças, em vez de corrigir cada atendimento individualmente.
+- Os nomes usados nos exemplos da conversa não são reproduzidos neste portfólio.
+
+### PostgreSQL e validações
+
+- A estrutura preservada contém 11 tabelas e 24 views, sem linhas empresariais exportadas.
+- **Segundo relato do autor, todas as 24 views foram executadas e validadas durante o trabalho original.** O portfólio registra essa informação histórica, mas não inclui os resultados ou roteiros individuais dessa validação nem afirma que as views foram reexecutadas nesta revisão.
+- A leitura da definição SQL da `pbi.atendimento` esclareceu a linhagem até `livechat.vw_atendimentos_bi_full`. O mapa de dependências publicado é uma representação estrutural; não substitui os resultados históricos de execução.
+
+### Métricas e qualidade
+
+- As capturas mostram famílias de medidas para volume, CSAT, resolução, TMA/TPR e comparação entre BOT e atendimento humano. Há também medidas com rótulo de teste e itens sem classificação; veja o [catálogo de métricas](metric-catalog.md).
+- Ter várias versões de uma métrica (por exemplo, CSAT por estrelas, texto e satisfação) torna necessária uma definição explícita de população, filtros e denominador antes da comparação.
+- A análise da fixture sintética mostrou que a inclusão de registros inválidos pode alterar médias de tempo. A política de validade precisa ser declarada e testada; a demonstração sintética não decide a regra de negócio original.
+- A extração técnica encontrou 202 declarações DAX. A classificação completa entre medidas usadas, auxiliares, testes e rascunhos permanece pendente; a lista visível nas capturas é apenas uma parte do inventário.
+
+### Simultaneidade
+
+A métrica de simultaneidade **não foi concluída**. O desenvolvimento foi interrompido com o encerramento da empresa. Ela deve aparecer no portfólio como trabalho inacabado/limitação, sem indicador, resultado ou alegação de validação concluída.
+
+## Sugestões de dashboards
+
+1. **Visão operacional:** volume de chats, participação BOT, CSAT e resolução, com tendência temporal e filtros por período e tipo de atendimento. Mostrar denominadores junto às taxas.
+2. **BOT e atendimento humano:** chats classificados, encerrados pelo BOT, transferidos para atendimento humano, encerrados por humanos e sem atendimento. Usar barras ou funil somente depois de confirmar que as categorias e o grão não se sobrepõem.
+3. **CSAT e resolução:** respostas elegíveis, respondentes, avaliações positivas e taxas por estrelas/texto/satisfação. Exibir cada variante separadamente até aprovar uma definição comum.
+4. **Tempos de atendimento:** TMA e TPR médios e medianos, em segundos, com formatação legível. Incluir tendência temporal e distribuição para que médias não escondam valores extremos.
+5. **Qualidade e cobertura:** chaves não mapeadas, aliases sem identidade, registros inválidos, campos ausentes e diferenças de contagem entre camadas. A demonstração pública deve usar apenas dados sintéticos.
+
+## Próximos passos
+
+1. Reconciliar os rótulos das capturas com as 202 declarações DAX e com as referências do relatório; classificar cada medida como usada, dependência, teste, rascunho ou não classificada.
+2. Compilar no Power BI Desktop as medidas selecionadas, incluindo as quatro fórmulas segmentadas corrigidas na demonstração, e registrar os resultados por tipo. A documentação atual não afirma que essas quatro fórmulas corrigidas já foram compiladas.
+3. Para cada KPI, registrar objetivo, grão, numerador, denominador, filtros, regras de elegibilidade, tratamento de nulos/inválidos, unidade e formato.
+4. Confirmar os critérios de CSAT, resolução, encerramento e transferência. Se não houver responsável de negócio disponível, marcar as decisões como hipóteses explícitas, não como regras aprovadas.
+5. Completar e registrar a atribuição da tabela de referência de analistas/TLs; testar aliases não mapeados, homônimos, mudanças de equipe e chaves órfãs usando dados sintéticos.
+6. Construir os dashboards sugeridos e revisar filtros, títulos, denominadores, acessibilidade e coerência visual com a fixture sintética.
+7. Manter simultaneidade como item não concluído. Uma retomada exigiria nova fonte/escopo, definição de sobreposição temporal, tratamento de transferências e critérios de validação.
+8. Em uma evolução futura, automatizar os contratos e verificações com dbt/Python, testes de qualidade e CI/CD, sem misturar essas propostas com funcionalidades já implementadas.
+
+## English summary
+
+The project demonstrates a non-destructive PostgreSQL-to-Power BI workflow, structural lineage, curated analyst identity mapping, and operational metric design. The original 24 views were executed and validated during the project according to the author; this package does not contain per-view evidence or claim to have rerun them. The screenshot metric names are a partial inventory, not validated KPI definitions. The concurrency metric was left unfinished when the company closed. Use synthetic data for demonstrations and keep all unresolved formulas and business definitions clearly labeled.

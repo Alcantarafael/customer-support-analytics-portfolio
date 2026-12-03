@@ -9,8 +9,8 @@
 - O extrato M contém sete expressões de nível superior, correspondentes em quantidade às seis partições e uma expressão compartilhada do TMDL. Os sete corpos coincidem após normalização de espaços/comentários, preservando literais. O extrato não identifica o nome associado a cada corpo e não foi compilado integralmente.
 - A fixture sintética tem 12 linhas e duas linhas de dimensão. O verificador estático passou em 2026-12-03.
 - Quatro medidas segmentadas da demonstração foram corrigidas, mas não puderam ser recompiladas no mecanismo DAX nesta sessão. A aritmética documentada é expectativa independente da fixture, não saída dessas fórmulas corrigidas.
-- Não houve execução das 24 views nem testes de qualidade sobre registros do PostgreSQL.
-- A simultaneidade permanece em desenvolvimento.
+- Segundo relato do autor, as 24 views foram executadas e validadas durante o trabalho original. Esta revisão não repetiu as execuções e o pacote não contém os resultados ou roteiros individuais; não há teste de qualidade em nível de registro documentado aqui.
+- A simultaneidade não foi concluída. O desenvolvimento foi interrompido com o encerramento da empresa.
 
 ## English
 
@@ -19,5 +19,5 @@
 - The M extract contains seven top-level expressions, matching six TMDL partitions and one shared expression. All seven code bodies match after whitespace/comment normalization, preserving literals. The extract does not identify the name associated with each body and was not compiled in full.
 - The synthetic fixture has 12 rows and two dimension rows. The static validator passed on 2026-12-03.
 - Four segmented demo measures were corrected but could not be recompiled in the DAX engine during this session. Documented arithmetic is an independent fixture expectation, not output from those corrected formulas.
-- The 24 views were not executed and no record-level PostgreSQL quality checks were run.
-- Concurrency remains in development.
+- According to the author, all 24 views were executed and validated during the original work. This review did not rerun them, and the package does not include individual results or test scripts; no record-level quality test is documented here.
+- Concurrency was not completed. Development stopped when the company closed.

@@ -17,7 +17,7 @@ flowchart LR
     Pbi --> PowerBI
 ```
 
-O diagrama mostra os componentes e suas relações em alto nível. A extração preservada contém somente DDL, sem registros. As 24 views não foram executadas nesta validação; portanto, o diagrama não comprova comportamento em produção nem apresenta a ordem completa de transformação.
+O diagrama mostra os componentes e suas relações em alto nível. A extração preservada contém somente DDL, sem registros. Segundo relato do autor, as 24 views foram executadas e validadas durante o trabalho original; esta revisão não as reexecutou nem inclui os resultados individuais.
 
 ## English
 
@@ -36,4 +36,4 @@ flowchart LR
     Pbi --> PowerBI
 ```
 
-The diagram shows high-level components and relationships. The preserved extraction contains DDL only, with no records. The 24 views were not executed during this validation; therefore, the diagram does not prove production behavior or show the complete transformation order.
+The diagram shows high-level components and relationships. The preserved extraction contains DDL only, with no records. According to the author, all 24 views were executed and validated during the original work; this review did not rerun them or include individual results.

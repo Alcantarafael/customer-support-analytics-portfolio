@@ -2,9 +2,9 @@
 
 Dependências inferidas das referências qualificadas nas definições das views. A ordem e as regras de negócio devem ser validadas antes de qualquer reconstrução. `pbi` pode depender de objetos de `livechat`.
 
-Este mapa é uma leitura estática do DDL: as 24 views não foram executadas no PostgreSQL e as relações não foram confirmadas em runtime. Ele documenta nomes de objetos e dependências inferidas, sem definições SQL nem registros.
+Este mapa é uma leitura estática do DDL e documenta nomes de objetos e dependências inferidas, sem definições SQL nem registros. Segundo relato do autor, as 24 views foram executadas e validadas durante o trabalho original; este mapa não reproduz os resultados individuais dessas validações.
 
-This map is a static reading of the DDL: the 24 views were not executed in PostgreSQL and the relationships were not confirmed at runtime. It documents object names and inferred dependencies, without SQL definitions or records.
+This map is a static reading of the DDL and documents object names and inferred dependencies, without SQL definitions or records. According to the author, all 24 views were executed and validated during the original work; this map does not reproduce the individual validation results.
 
 ## Chaves estrangeiras / Foreign keys
 

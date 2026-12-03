@@ -12,6 +12,6 @@ All records and identifiers in this folder are synthetic. No real name, email, p
 | `synthetic_measures.dax` | Medidas DAX demonstrativas / Demonstration DAX measures |
 | `validate_synthetic.ps1` | Verificações estáticas e aritmética independente / Static checks and independent arithmetic |
 
-As fórmulas são exemplos e não representam definições de negócio aprovadas. Quatro fórmulas segmentadas foram corrigidas na demonstração, mas ainda aguardam recompilação no mecanismo DAX. O verificador PowerShell não substitui essa compilação. A simultaneidade continua em desenvolvimento.
+As fórmulas são exemplos e não representam definições de negócio aprovadas. Quatro fórmulas segmentadas foram corrigidas na demonstração, mas ainda aguardam recompilação no mecanismo DAX. O verificador PowerShell não substitui essa compilação. A simultaneidade não foi concluída antes do encerramento da empresa.
 
-The formulas are examples and are not approved business definitions. Four segmented formulas were corrected in the demo but still await recompilation in the DAX engine. The PowerShell validator does not replace that compilation. Concurrency remains in development.
+The formulas are examples and are not approved business definitions. Four segmented formulas were corrected in the demo but still await recompilation in the DAX engine. The PowerShell validator does not replace that compilation. Concurrency was not completed before the company closed.

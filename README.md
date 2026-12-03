@@ -9,6 +9,8 @@ An analytics engineering project demonstrating the organization of support data 
 - A self-contained HTML dashboard with synthetic aggregate values.
 - A conceptual architecture diagram with high-level schema composition.
 - An inferred dependency map and a Power BI inventory summary.
+- A catalog of metric labels visible in screenshots, with interpretation limits.
+- A summary of project insights, dashboard suggestions, and next steps.
 - A synthetic fixture with a Power Query transformation, demonstration DAX measures, and a static validator.
 - Documentation on synthetic validation, scope, limitations, and security.
 
@@ -16,6 +18,7 @@ An analytics engineering project demonstrating the organization of support data 
 
 See the [detailed architecture](docs/architecture.md) and the [blank data dictionary template](docs/data-dictionary-template.md).
 Also see the [dependency map](docs/dependencies.md), [Power BI inventory](docs/powerbi-inventory.md), and [synthetic validation](docs/synthetic-validation.md).
+See the [metric catalog](docs/metric-catalog.md) and [project insights and roadmap](docs/project-insights-and-roadmap.md).
 The transformation, demonstration measures, and fixture files are described in [powerbi/synthetic](powerbi/synthetic/README.md).
 
 The dashboard is a demonstration, not a faithful copy of the enterprise report or a snapshot of production results. Its displayed rules are illustrative and are not approved business definitions.
@@ -36,7 +39,7 @@ flowchart LR
 - Source SQL, detailed catalog, full DAX/M extracts, and PBIP/PBIX files are excluded.
 - The dashboard uses synthetic aggregates; the CSV and DAX/M examples use only the synthetic fixture.
 - The four segmented measures corrected in the demo have not yet been recompiled in the DAX engine; documented results are independently calculated expectations.
-- Concurrency remains in development.
+- Concurrency was not completed before the company closed.
 - The public scope is limited to the synthetic and conceptual materials in this repository. Displayed rules are illustrative and are not approved business definitions.
 
 Read [`docs/security-and-scope.md`](docs/security-and-scope.md) and [`docs/technical-status.md`](docs/technical-status.md) before sharing.

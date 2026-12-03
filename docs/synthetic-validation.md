@@ -34,7 +34,7 @@
 | Respostas de resolução / resolvidos | 9 / 6 |
 | Resolução codificada na fixture | 66,67% |
 
-Os arquivos de dados, transformação e medidas estão em [`powerbi/synthetic/`](../powerbi/synthetic/). O verificador PowerShell faz checagens estáticas e cálculos independentes; ele não compila nem executa DAX. A simultaneidade permanece em desenvolvimento.
+Os arquivos de dados, transformação e medidas estão em [`powerbi/synthetic/`](../powerbi/synthetic/). O verificador PowerShell faz checagens estáticas e cálculos independentes; ele não compila nem executa DAX. A simultaneidade não foi concluída antes do encerramento da empresa.
 
 ## English
 
@@ -72,4 +72,4 @@ This is an entirely synthetic fixture. The demo uses no enterprise records, Post
 | Resolution answers / resolved | 9 / 6 |
 | Coded resolution rate in fixture | 66.67% |
 
-Data, transformation, and measure files are in [`powerbi/synthetic/`](../powerbi/synthetic/). The PowerShell validator performs static checks and independent arithmetic; it does not compile or execute DAX. Concurrency remains in development.
+Data, transformation, and measure files are in [`powerbi/synthetic/`](../powerbi/synthetic/). The PowerShell validator performs static checks and independent arithmetic; it does not compile or execute DAX. Concurrency was not completed before the company closed.

@@ -7,9 +7,11 @@
 - `README.pt-BR.md` — apresentação em português.
 - `README.md` — presentation in English.
 - `docs/architecture.md` — arquitetura conceitual bilíngue com schemas e contagens de objetos.
-- `docs/dependencies.md` — dependências de objetos inferidas do DDL, sem validação de execução.
+- `docs/dependencies.md` — dependências inferidas estaticamente do DDL; segundo relato do autor, as 24 views foram executadas e validadas no trabalho original, mas os resultados individuais não estão incluídos.
 - `docs/data-dictionary-template.md` — modelo vazio e bilíngue, sem catálogo de colunas de origem.
+- `docs/metric-catalog.md` — rótulos legíveis nas capturas Power BI, sem fórmulas inferidas.
 - `docs/powerbi-inventory.md` — resumo agregado de metadados e validações estáticas do Power BI.
+- `docs/project-insights-and-roadmap.md` — aprendizados, sugestões de dashboards e próximos passos.
 - `docs/synthetic-validation.md` — resultados e limites da fixture sintética.
 - `docs/technical-status.md` — factual scope and validation limits.
 - `docs/security-and-scope.md` — included and excluded material.
