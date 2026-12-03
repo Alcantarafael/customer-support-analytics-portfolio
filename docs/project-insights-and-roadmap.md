@@ -26,7 +26,7 @@ This document summarizes decisions and observations recorded in project conversa
 ### PostgreSQL e validações
 
 - A estrutura preservada contém 11 tabelas e 24 views, sem linhas empresariais exportadas.
-- **Segundo relato do autor, todas as 24 views foram executadas e validadas durante o trabalho original.** O portfólio registra essa informação histórica, mas não inclui os resultados ou roteiros individuais dessa validação nem afirma que as views foram reexecutadas nesta revisão.
+- **Segundo relato do autor, todas as 24 views foram executadas e validadas durante o trabalho original.** Como a empresa encerrou as atividades, elas não serão reexecutadas nesta revisão. O portfólio apresenta isso como informação histórica, sem incluir resultados ou roteiros individuais e sem alegar uma nova verificação.
 - A leitura da definição SQL da `pbi.atendimento` esclareceu a linhagem até `livechat.vw_atendimentos_bi_full`. O mapa de dependências publicado é uma representação estrutural; não substitui os resultados históricos de execução.
 
 ### Métricas e qualidade
@@ -34,7 +34,7 @@ This document summarizes decisions and observations recorded in project conversa
 - As capturas mostram famílias de medidas para volume, CSAT, resolução, TMA/TPR e comparação entre BOT e atendimento humano. Há também medidas com rótulo de teste e itens sem classificação; veja o [catálogo de métricas](metric-catalog.md).
 - A análise separou CSAT por estrelas, resposta textual e satisfação, além de identificar a população elegível. Elegibilidade, resposta e avaliação positiva são etapas diferentes; a comparação depende de filtros e denominadores explícitos. Nenhuma resposta ou comentário real é reproduzido.
 - A análise da fixture sintética mostrou que a inclusão de registros inválidos pode alterar médias de tempo. A política de validade precisa ser declarada e testada; a demonstração sintética não decide a regra de negócio original.
-- A extração técnica encontrou 202 declarações DAX. A classificação completa entre medidas usadas, auxiliares, testes e rascunhos permanece pendente; a lista visível nas capturas é apenas uma parte do inventário.
+- A extração técnica encontrou 202 declarações DAX. A classificação estática por referências identificou 29 medidas citadas no relatório e por outras fórmulas, 29 citadas somente no relatório, 71 usadas somente como dependências e 73 sem referência nos textos examinados. Esse último grupo não pode ser chamado de “sem uso”; as evidências não bastam para rotular todas como ativas, testes ou rascunhos. A lista das capturas também cobre apenas parte do inventário.
 - `chat_id` e `thread_id` representam grãos distintos e aparecem como contagens separadas no modelo; uma análise não deve trocar um pelo outro nem somar contagens sem definir a unidade. Um atendimento também pode conter mais de um agente: antes de comparar volumes individuais, é preciso decidir se a atribuição é ao agente principal, a todos os participantes ou por intervalos de responsabilidade. Se um chat for creditado a dois agentes, os totais por agente podem não somar o total de chats distintos.
 
 ### Exploração de eventos e regras de responsabilidade
@@ -68,8 +68,8 @@ A métrica de simultaneidade **não foi concluída**. O desenvolvimento foi inte
 
 ## Próximos passos
 
-1. Reconciliar os rótulos das capturas com as 202 declarações DAX e com as referências do relatório; classificar cada medida como usada, dependência, teste, rascunho ou não classificada.
-2. Compilar no Power BI Desktop as medidas selecionadas, incluindo as quatro fórmulas segmentadas corrigidas na demonstração, e registrar os resultados por tipo. A documentação atual não afirma que essas quatro fórmulas corrigidas já foram compiladas.
+1. A classificação estática das 202 declarações por referências já está documentada em [Inventário do Power BI](powerbi-inventory.md). Como refinamento, reconciliar rótulos visíveis nas capturas e atribuir status ativo/teste/rascunho somente quando houver evidência; ausência de referência textual não prova ausência de uso.
+2. Se for desejável fechar a validação da demonstração, compilar no Power BI Desktop as quatro fórmulas segmentadas corrigidas usando somente os arquivos sintéticos do pacote e registrar os resultados por tipo. Isso não depende do PostgreSQL original; a documentação ainda não afirma que essas quatro fórmulas já foram compiladas.
 3. Para cada KPI, registrar objetivo, grão, numerador, denominador, filtros, regras de elegibilidade, tratamento de nulos/inválidos, unidade e formato.
 4. Confirmar critérios e denominadores de CSAT, resolução, encerramento e transferência. Se não houver responsável de negócio disponível, marcar decisões como hipóteses explícitas, não como regras aprovadas.
 5. Documentar a tabela de decisão de responsabilidade por tipo e sequência de evento, incluindo notas internas, transições, chats sem interação observável, empates e sobreposições. Testar a regra com casos sintéticos e contabilizar ambiguidades sem dupla contagem.
@@ -104,7 +104,7 @@ A métrica de simultaneidade **não foi concluída**. O desenvolvimento foi inte
 ### PostgreSQL and validation
 
 - The preserved structure contains 11 tables and 24 views, with no enterprise rows exported.
-- **According to the author, all 24 views were executed and validated during the original project.** This portfolio records that historical account, but does not include per-view results or scripts, and does not claim that the views were rerun during this review.
+- **According to the author, all 24 views were executed and validated during the original project.** Since the company closed, they will not be rerun in this review. The portfolio presents this as historical information, without per-view results or scripts and without claiming a new verification.
 - Reviewing the SQL definition of `pbi.atendimento` clarified its lineage to `livechat.vw_atendimentos_bi_full`. The published dependency map is a structural representation; it does not replace the historical execution results.
 
 ### Metrics and data quality
@@ -112,7 +112,7 @@ A métrica de simultaneidade **não foi concluída**. O desenvolvimento foi inte
 - The screenshots show measure families for volume, CSAT, resolution, TMA/TPR, and BOT versus human service. They also show test-labeled measures and unclassified items; see the [metric catalog](metric-catalog.md).
 - The analysis separated CSAT by stars, text response, and satisfaction, and identified the eligible population. Eligibility, response, and positive evaluation are distinct stages; comparisons depend on explicit filters and denominators. No real response or comment is reproduced.
 - The synthetic fixture analysis showed that including invalid records can change average time measures. The validity policy must be stated and tested; the synthetic demo does not decide the original business rule.
-- The technical extract contains 202 DAX declarations. Full classification into used, helper, test, and draft measures remains pending; the labels visible in screenshots are only part of the inventory.
+- The technical extract contains 202 DAX declarations. Static reference classification found 29 measures referenced in both report text and formulas, 29 in report text only, 71 as formula dependencies only, and 73 with no reference in the examined text. The last group cannot be called “unused”; the evidence is insufficient to label every measure active, a test, or a draft. The screenshot labels also cover only part of the inventory.
 - `chat_id` and `thread_id` represent different grains and appear as separate counts in the model. An analysis must not substitute one for the other or add their counts without defining the unit. An attendance can also involve more than one agent: before comparing agent-level volumes, decide whether to credit the primary agent, every participant, or responsibility intervals. If a chat is credited to two agents, agent totals may not add up to the distinct chat total.
 
 ### Event exploration and responsibility rules
@@ -146,8 +146,8 @@ The concurrency metric **was not completed**. Work stopped when the company clos
 
 ## Next steps
 
-1. Reconcile screenshot labels with the 202 DAX declarations and report references; classify each measure as used, a dependency, a test, a draft, or unclassified.
-2. Compile the selected measures in Power BI Desktop, including the four corrected segmented formulas in the demo, and record results by service type. Current documentation does not claim that these four corrected formulas have been compiled.
+1. The static reference classification of the 202 declarations is documented in the [Power BI inventory](powerbi-inventory.md). As a refinement, reconcile visible screenshot labels and assign active/test/draft status only where evidence supports it; no textual reference does not prove lack of use.
+2. If completing the demo validation is useful, compile the four corrected segmented formulas in Power BI Desktop using only the package's synthetic files and record results by service type. This does not depend on the original PostgreSQL database; the documentation still does not claim that these four formulas have been compiled.
 3. For every KPI, document its purpose, grain, numerator, denominator, filters, eligibility rules, treatment of null/invalid records, unit, and format.
 4. Confirm CSAT, resolution, closure, and transfer criteria and denominators. If no business owner is available, label decisions as explicit assumptions rather than approved rules.
 5. Document the responsibility decision table by event type and sequence, including internal notes, transitions, chats with no observable interaction, ties, and overlaps. Test the rules with synthetic cases and count ambiguities without double counting.
@@ -157,3 +157,4 @@ The concurrency metric **was not completed**. Work stopped when the company clos
 9. Build the suggested dashboards and review filters, titles, denominators, accessibility, and consistency with the synthetic fixture.
 10. Keep concurrency marked as unfinished. Resuming it would require a new source/scope, definitions for temporal overlap, transfer handling, and validation criteria.
 11. In a future iteration, automate metric contracts and checks with dbt/Python, data-quality tests, and CI/CD, keeping these proposals separate from implemented features.
+
